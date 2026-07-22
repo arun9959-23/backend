@@ -130,65 +130,42 @@ async function main() {
   console.log('✅ Customers and follow-ups seeded successfully.');
 
   // Create Products
-  const p1 = await prisma.product.create({
-    data: {
-      sku: 'PRD-TOOL-001',
-      name: 'Industrial Heavy Duty Power Drill 850W',
-      category: 'Power Tools',
-      unitPrice: 145.00,
-      currentStock: 42,
-      minStockAlert: 10,
-      location: 'Warehouse A - Bay 12',
-    },
-  });
+  // Create a larger catalog of products (10-15) with heavier stock
+  const productsData: [string, string, string, number, number, number, string][] = [
+    ['PRD-TOOL-001', 'Power Drill 850W', 'Power Tools', 145.0, 500, 10, 'Warehouse A - Bay 12'],
+    ['PRD-MAT-002', 'Cement Bag 50kg', 'Building Materials', 16.5, 1000, 50, 'Yard B - Bay 04'],
+    ['PRD-ELEC-003', 'Copper Cable 100m', 'Electrical Supplies', 89.99, 600, 15, 'Warehouse C - Shelf 02'],
+    ['PRD-SAFE-004', 'Construction Helmet', 'Safety Equipment', 22.0, 800, 12, 'Rack D - Box 01'],
+    ['PRD-PIPE-005', 'Steel Pipe 3m', 'Plumbing & Steel', 54.0, 700, 20, 'Yard A - Rack 01'],
+    ['PRD-FAST-006', 'Anchor Bolt M12', 'Fixings', 0.5, 5000, 200, 'Bin E - Tray 03'],
+    ['PRD-PNT-007', 'White Paint 20L', 'Paints', 75.0, 300, 30, 'Rack F - Shelf 02'],
+    ['PRD-LUM-008', 'Timber Plank 2m', 'Lumber', 12.0, 1200, 50, 'Yard C - Stack 01'],
+    ['PRD-WELD-009', 'Welding Rod 5kg', 'Welding', 40.0, 400, 25, 'Warehouse B - Bin 05'],
+    ['PRD-TOOL-010', 'Impact Wrench', 'Power Tools', 210.0, 450, 15, 'Warehouse A - Bay 15'],
+    ['PRD-ELEC-011', 'LED Floodlight 100W', 'Electrical Supplies', 55.0, 900, 30, 'Rack G - Shelf 01'],
+    ['PRD-SAFE-012', 'Safety Gloves (Box)', 'Safety Equipment', 18.0, 1500, 50, 'Rack D - Box 05'],
+    ['PRD-FIT-013', 'PVC Elbow 3/4in', 'Plumbing & Steel', 1.25, 3000, 200, 'Bin H - Tray 02'],
+    ['PRD-TOOL-014', 'Angle Grinder 9"', 'Power Tools', 95.0, 650, 20, 'Warehouse A - Bay 09'],
+    ['PRD-ELEC-015', 'Circuit Breaker 63A', 'Electrical Supplies', 25.0, 1100, 40, 'Rack I - Box 03'],
+  ];
 
-  const p2 = await prisma.product.create({
-    data: {
-      sku: 'PRD-MAT-002',
-      name: 'Portland Cement Bag 50kg Premium Grade',
-      category: 'Building Materials',
-      unitPrice: 16.50,
-      currentStock: 320,
-      minStockAlert: 50,
-      location: 'Yard B - Bay 04',
-    },
-  });
+  const createdProducts: any[] = [];
+  for (const p of productsData) {
+    const prod = await prisma.product.create({
+      data: {
+        sku: p[0],
+        name: p[1],
+        category: p[2],
+        unitPrice: p[3] as number,
+        currentStock: p[4] as number,
+        minStockAlert: p[5] as number,
+        location: p[6],
+      },
+    });
+    createdProducts.push(prod);
+  }
 
-  const p3 = await prisma.product.create({
-    data: {
-      sku: 'PRD-ELEC-003',
-      name: 'Heavy Duty Copper Cable Roll 100m',
-      category: 'Electrical Supplies',
-      unitPrice: 89.99,
-      currentStock: 6, // Low stock!
-      minStockAlert: 15,
-      location: 'Warehouse C - Shelf 02',
-    },
-  });
-
-  const p4 = await prisma.product.create({
-    data: {
-      sku: 'PRD-SAFE-004',
-      name: 'ANSI Approved Construction Helmet (Yellow)',
-      category: 'Safety Equipment',
-      unitPrice: 22.00,
-      currentStock: 4, // Low stock!
-      minStockAlert: 12,
-      location: 'Rack D - Box 01',
-    },
-  });
-
-  const p5 = await prisma.product.create({
-    data: {
-      sku: 'PRD-PIPE-005',
-      name: 'Galvanized Steel Structural Pipe 3m',
-      category: 'Plumbing & Steel',
-      unitPrice: 54.00,
-      currentStock: 85,
-      minStockAlert: 20,
-      location: 'Yard A - Rack 01',
-    },
-  });
+  const [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] = createdProducts;
 
   console.log('✅ Products seeded successfully.');
 
